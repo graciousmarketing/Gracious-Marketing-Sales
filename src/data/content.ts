@@ -98,7 +98,7 @@ export const services = [
 ]
 
 export const stats = [
-  { value: '$2.1M+', label: 'Revenue Influenced' },
+  { value: '$2.2M+', label: 'Revenue Influenced' },
   { value: '41%', label: 'Avg. Conversion Lift' },
   { value: '160+', label: 'Projects Delivered' },
   { value: '11', label: 'Years in Operation' },
