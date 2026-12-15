@@ -1,0 +1,8 @@
+import Image from "next/image"
+import { Star, ArrowRight } from "lucide-react"
+import { SectionHeading } from "@/components/section-heading"
+import { testimonials } from "@/lib/data"
+
+export function Testimonials() {
+  return <section id="testimonials" className="scroll-mt-16 bg-secondary/40"><div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24"><SectionHeading eyebrow="Client Testimonials" title="What Our Clients Say About Working With Us" description="Real experiences from businesses we've helped with eCommerce, funnels, automation and digital growth." /><div className="mt-12 grid gap-6 lg:grid-cols-3">{testimonials.map((item) => <figure key={item.id} className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm"><div className="flex gap-0.5" aria-label="5 out of 5 stars">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-star text-star" aria-hidden="true" />)}</div><blockquote className="mt-4 flex-1 text-sm leading-relaxed text-foreground/90">&ldquo;{item.quote}&rdquo;</blockquote><figcaption className="mt-6 flex items-center gap-3"><Image src={item.avatar} alt={item.name} width={44} height={44} className="h-11 w-11 rounded-full object-cover" /><div><p className="text-sm font-bold text-foreground">{item.name}</p><p className="text-xs text-muted-foreground">{item.role}</p></div></figcaption></figure>)}</div><a href="https://share.google/dRWY0tU1EkSAnWbYG" target="blank" className="mx-auto mt-10 flex w-fit items-center gap-1 text-sm font-semibold text-primary">View Our Google Reviews <ArrowRight className="h-4 w-4" /></a></div></section>
+}
