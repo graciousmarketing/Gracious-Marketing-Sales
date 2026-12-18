@@ -42,6 +42,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // Gracious Marketing site assistant (chat + voice). Both values are public: the key only works on this site's domain.
+  // NEXT_PUBLIC_ values are built into the pages, so set them before `npm run build`.
+  const assistantUrl = process.env.NEXT_PUBLIC_ASSISTANT_URL || 'https://checkoutchamp-chatagent-t7dy.vercel.app'
+  const assistantKey = process.env.NEXT_PUBLIC_ASSISTANT_KEY
   return (
     <html
       lang="en"
@@ -67,6 +71,14 @@ export default function RootLayout({
       })();
     `}
   </Script>
+        {assistantKey && (
+          <Script
+            id="site-assistant"
+            src={`${assistantUrl.replace(/\/+$/, '')}/voice-widget.js`}
+            data-key={assistantKey}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   )
